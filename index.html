@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infograma - Clasificación Perros y Gatos</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --accent-2:#06b6d4; --success:#10b981; --danger:#ef4444;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,#eef2ff 0%, #f8fafc 100%); color:#111827}
+    .container{max-width:1100px;margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:68px;height:68px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px;box-shadow:0 8px 20px rgba(37,99,235,0.12)}
+    h1{margin:0;font-size:24px}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 24px rgba(15,23,42,0.06)}
+    .card.small{padding:12px}
+
+    /* Left column */
+    .overview{grid-column:span 5}
+    .main{grid-column:span 7}
+
+    .badge{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(37,99,235,0.08), rgba(6,182,212,0.06));color:var(--accent);font-weight:600}
+
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .section-title h3{margin:0;font-size:16px}
+    .meta{color:var(--muted);font-size:13px}
+
+    .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .stat{background:linear-gradient(180deg,#ffffff, #fbfdff);padding:12px;border-radius:10px}
+    .stat strong{display:block;font-size:20px}
+    .small-text{font-size:13px;color:var(--muted)}
+
+    .progress{height:10px;background:#eef2ff;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+    .list{display:flex;flex-direction:column;gap:8px}
+    .list .item{display:flex;gap:10px;align-items:flex-start}
+    .dot{width:10px;height:10px;border-radius:50%}
+
+    .metrics{display:flex;gap:10px;flex-wrap:wrap}
+    .metric{flex:1 1 48%;padding:12px;border-radius:10px;background:#fff}
+    .conf-matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+    .conf-cell{padding:14px;border-radius:8px;text-align:center;background:#fbfdff}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .overview{grid-column:span 12}
+      .main{grid-column:span 12}
+      .metrics .metric{flex-basis:100%}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">ML</div>
+      <div>
+        <h1>Infograma: Clasificación de Imágenes — Perros vs Gatos</h1>
+        <p class="lead">Resumen visual del flujo de trabajo realizado: carga y preprocesamiento, división de datos, entrenamiento con regresión logística y evaluación mediante métricas estándar.</p>
+      </div>
+      <div style="margin-left:auto" class="badge">Regresión Logística • Binario</div>
+    </header>
+
+    <div class="grid" style="margin-top:22px">
+
+      <!-- Left column: Overview & Steps -->
+      <div class="card overview">
+        <div class="section-title">
+          <h3>Resumen del Proceso</h3>
+          <span class="meta">Paso a paso</span>
+        </div>
+
+        <div class="list">
+          <div class="item">
+            <div class="dot" style="background:var(--accent)"></div>
+            <div>
+              <strong>Carga de Imágenes</strong>
+              <div class="small-text">Se importó un subconjunto de imágenes etiquetadas en dos clases: gato (0) y perro (1).</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot" style="background:var(--accent-2)"></div>
+            <div>
+              <strong>Preprocesamiento</strong>
+              <div class="small-text">Redimensionado a 64×64, flatten a vectores de 4,096 características y normalización a [0,1].</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot" style="background:var(--success)"></div>
+            <div>
+              <strong>División de datos</strong>
+              <div class="small-text">train_test_split con 80% entrenamiento y 20% prueba para estimar la generalización.</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot" style="background:var(--danger)"></div>
+            <div>
+              <strong>Entrenamiento</strong>
+              <div class="small-text">Regresión logística (Scikit-learn). Ajuste de pesos mediante .fit(X_train, y_train).</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="dot" style="background:#f59e0b"></div>
+            <div>
+              <strong>Evaluación</strong>
+              <div class="small-text">Predicción en X_test y cálculo de Accuracy, Precision, Recall, F1 y Matriz de Confusión.</div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eef2ff">
+
+        <div class="section-title">
+          <h3>Detalles técnicos</h3>
+          <span class="meta">Dimensiones y formato</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="small-text">Tamaño por imagen</span>
+            <strong>64 × 64 px</strong>
+            <div class="small-text">(RGB si aplica, aplanado a 4096 features)</div>
+          </div>
+          <div class="stat">
+            <span class="small-text">Rango de píxeles</span>
+            <strong>0 — 1</strong>
+            <div class="small-text">Normalización: pixel / 255</div>
+          </div>
+          <div class="stat">
+            <span class="small-text">Etiquetas</span>
+            <strong>0 / 1</strong>
+            <div class="small-text">0 = gato, 1 = perro</div>
+          </div>
+          <div class="stat">
+            <span class="small-text">Split</span>
+            <strong>80% / 20%</strong>
+            <div class="small-text">Entrenamiento / Prueba</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eef2ff">
+
+        <div class="section-title">
+          <h3>Recomendaciones</h3>
+          <span class="meta">Mejoras futuras</span>
+        </div>
+        <ul class="small-text">
+          <li>Utilizar CNN (Redes Neuronales Convolucionales) para obtener mayor precisión en visión por computadora.</li>
+          <li>Aumentar el dataset y aplicar data augmentation (rotaciones, flips, zoom) para mejorar la generalización.</li>
+          <li>Escalar parámetros, validar con cross-validation y ajustar hiperparámetros (C en LogisticRegression).</li>
+        </ul>
+
+      </div>
+
+      <!-- Right column: Visuals & Metrics -->
+      <div class="card main">
+        <div class="section-title">
+          <h3>Métricas de Evaluación</h3>
+          <span class="meta">Resultados (reemplaza con valores reales)</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="small-text">Accuracy (Precisión global)</div>
+            <strong id="accuracy">—</strong>
+            <div class="progress" style="margin-top:10px"><i style="width:72%"></i></div>
+            <div class="small-text" style="margin-top:8px">Ejemplo: 0.72 → 72% de predicciones correctas</div>
+          </div>
+
+          <div class="metric">
+            <div class="small-text">Precision (Clase 'Perro')</div>
+            <strong id="precision">—</strong>
+            <div class="progress" style="margin-top:10px"><i style="width:68%"></i></div>
+            <div class="small-text" style="margin-top:8px">Importante si falsos positivos son costosos</div>
+          </div>
+
+          <div class="metric">
+            <div class="small-text">Recall / Exhaustividad (Clase 'Perro')</div>
+            <strong id="recall">—</strong>
+            <div class="progress" style="margin-top:10px"><i style="width:80%"></i></div>
+            <div class="small-text" style="margin-top:8px">Importante si perder positivos es crítico</div>
+          </div>
+
+          <div class="metric">
+            <div class="small-text">F1-Score (Balance)</div>
+            <strong id="f1">—</strong>
+            <div class="progress" style="margin-top:10px"><i style="width:74%"></i></div>
+            <div class="small-text" style="margin-top:8px">Media armónica entre Precision y Recall</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eef2ff">
+
+        <div class="section-title">
+          <h3>Matriz de Confusión (Ejemplo)</h3>
+          <span class="meta">TP / FP / FN / TN</span>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div class="conf-matrix">
+              <div class="conf-cell">
+                <div class="small-text">Pred: Gato</div>
+                <strong>TP: —</strong>
+              </div>
+              <div class="conf-cell">
+                <div class="small-text">Pred: Perro</div>
+                <strong>FP: —</strong>
+              </div>
+              <div class="conf-cell">
+                <div class="small-text">Pred: Gato</div>
+                <strong>FN: —</strong>
+              </div>
+              <div class="conf-cell">
+                <div class="small-text">Pred: Perro</div>
+                <strong>TN: —</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:220px">
+            <div class="section-title" style="margin-bottom:8px">
+              <h3 style="font-size:15px;margin:0">Interpretación</h3>
+            </div>
+            <p class="small-text">La matriz muestra el recuento de clasificaciones verdaderas y erróneas. Reemplaza los guiones con los valores que devuelve <code>confusion_matrix(y_test, y_pred)</code> en tu ejecución.</p>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eef2ff">
+
+        <div class="section-title">
+          <h3>Notas sobre el modelo</h3>
+          <span class="meta">Limitaciones</span>
+        </div>
+        <p class="small-text">La regresión logística opera sobre vectores aplanados y no aprovecha la información espacial de la imagen (relación entre píxeles). Por ello, aunque útil para experimentos didácticos, modelos basados en convoluciones (CNN) suelen superar significativamente su rendimiento en tareas de visión por computadora.</p>
+
+        <footer>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="small-text">Generado: Informe visual basado en la actividad práctica del estudiante.</div>
+            <div style="color:var(--muted);font-size:13px">Reemplaza los valores de métricas por los resultados reales antes de entregar.</div>
+          </div>
+        </footer>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
